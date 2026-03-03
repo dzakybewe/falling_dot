@@ -10,7 +10,8 @@ import 'package:flutter/material.dart';
 
 enum PlayState { ready, playing, gameOver }
 
-class FallingDotGame extends FlameGame with HasCollisionDetection, TapCallbacks {
+class FallingDotGame extends FlameGame
+    with HasCollisionDetection, TapCallbacks {
   FallingDotGame()
     : super(
         camera: CameraComponent.withFixedResolution(
@@ -22,6 +23,7 @@ class FallingDotGame extends FlameGame with HasCollisionDetection, TapCallbacks 
   PlayState playState = PlayState.ready;
 
   final ValueNotifier<int> score = ValueNotifier(0);
+  final ValueNotifier<int> lives = ValueNotifier(3);
 
   double get width => size.x;
 
@@ -33,9 +35,16 @@ class FallingDotGame extends FlameGame with HasCollisionDetection, TapCallbacks 
   void startGame() {
     playState = PlayState.playing;
     score.value = 0;
-    
+    lives.value = 3;
+
     world.removeAll(world.children.query<FallingDot>());
     _spawnTimer.timer.start();
+  }
+
+  void loseLife() {
+    if (playState != PlayState.playing) return;
+    lives.value--;
+    if (lives.value <= 0) gameOver();
   }
 
   void _spawnDot() {
@@ -65,8 +74,7 @@ class FallingDotGame extends FlameGame with HasCollisionDetection, TapCallbacks 
   @override
   void onTapDown(TapDownEvent event) {
     super.onTapDown(event);
-    if (playState == PlayState.ready ||
-        playState == PlayState.gameOver) {
+    if (playState == PlayState.ready || playState == PlayState.gameOver) {
       overlays.remove(PlayState.ready.name);
       overlays.remove(PlayState.gameOver.name);
       startGame();

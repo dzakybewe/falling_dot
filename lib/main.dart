@@ -1,4 +1,5 @@
 import 'package:falling_dot/game/falling_dot_game.dart';
+import 'package:falling_dot/widgets/lives_card.dart';
 import 'package:falling_dot/widgets/overlay_screen.dart';
 import 'package:falling_dot/widgets/score_card.dart';
 import 'package:flame/game.dart';
@@ -46,7 +47,13 @@ class _GameAppState extends State<GameApp> {
           child: SafeArea(
             child: Column(
               children: [
-                ScoreCard(score: game.score),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    ScoreCard(score: game.score),
+                    LivesCard(lives: game.lives),
+                  ],
+                ),
                 Expanded(
                   child: GameWidget(
                     game: game,

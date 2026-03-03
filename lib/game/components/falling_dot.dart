@@ -42,7 +42,7 @@ class FallingDot extends PositionComponent
     position.y += _speed * dt;
 
     if (position.y - size.y / 2 > game.height) {
-      game.gameOver();
+      game.loseLife();
       removeFromParent();
     }
   }
