@@ -25,6 +25,7 @@ class _GameAppState extends State<GameApp> {
     super.initState();
     game = FallingDotGame();
   }
+  
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
@@ -58,14 +59,16 @@ class _GameAppState extends State<GameApp> {
                   child: GameWidget(
                     game: game,
                     overlayBuilderMap: {
-                      PlayState.ready.name: (context, game) => const OverlayScreen(
-                        title: 'TAP TO START',
-                        subtitle: 'Catch the dots',
-                      ),
-                      PlayState.gameOver.name: (context, game) => const OverlayScreen(
-                        title: 'GAME OVER',
-                        subtitle: 'Tap to try again',
-                      ),
+                      PlayState.ready.name: (context, game) =>
+                          const OverlayScreen(
+                            title: 'TAP TO START',
+                            subtitle: 'Catch the dots',
+                          ),
+                      PlayState.gameOver.name: (context, game) =>
+                          const OverlayScreen(
+                            title: 'GAME OVER',
+                            subtitle: 'Tap to try again',
+                          ),
                     },
                   ),
                 ),

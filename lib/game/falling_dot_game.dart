@@ -54,7 +54,7 @@ class FallingDotGame extends FlameGame
   void _spawnDot() {
     if (playState != PlayState.playing) return;
 
-    final x = _rand.nextDouble() * width;
+    final x = dotRadius + _rand.nextDouble() * (gameWidth - dotRadius * 2);
     world.add(FallingDot(startPosition: Vector2(x, -dotRadius)));
   }
 
