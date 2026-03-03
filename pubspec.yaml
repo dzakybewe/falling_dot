@@ -12,6 +12,7 @@ dependencies:
   flame: ^1.34.0
   flutter_animate: ^4.5.2
   google_fonts: ^6.3.3
+  shared_preferences: ^2.3.3
 
 dev_dependencies:
   flutter_test:

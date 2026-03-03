@@ -7,6 +7,7 @@ import 'package:flame/components.dart';
 import 'package:flame/events.dart';
 import 'package:flame/game.dart';
 import 'package:flutter/material.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 enum PlayState { ready, playing, gameOver }
 
@@ -24,6 +25,9 @@ class FallingDotGame extends FlameGame
 
   final ValueNotifier<int> score = ValueNotifier(0);
   final ValueNotifier<int> lives = ValueNotifier(3);
+  final ValueNotifier<int> highScore = ValueNotifier(0);
+
+  static const _highScoreKey = 'high_score';
 
   double get width => size.x;
 
@@ -55,9 +59,12 @@ class FallingDotGame extends FlameGame
   }
 
   @override
-  FutureOr<void> onLoad() {
+  FutureOr<void> onLoad() async {
     super.onLoad();
     camera.viewfinder.anchor = Anchor.topLeft;
+
+    final prefs = await SharedPreferences.getInstance();
+    highScore.value = prefs.getInt(_highScoreKey) ?? 0;
 
     world.add(Player());
     _spawnTimer = TimerComponent(
@@ -85,12 +92,19 @@ class FallingDotGame extends FlameGame
     if (playState == PlayState.gameOver) return;
 
     playState = PlayState.gameOver;
-
-    // stop spawn
     _spawnTimer.timer.stop();
 
-    // tampilkan overlay
+    if (score.value > highScore.value) {
+      highScore.value = score.value;
+      _saveHighScore();
+    }
+
     overlays.add(PlayState.gameOver.name);
+  }
+
+  Future<void> _saveHighScore() async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setInt(_highScoreKey, highScore.value);
   }
 
   @override

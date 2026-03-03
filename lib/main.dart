@@ -50,7 +50,7 @@ class _GameAppState extends State<GameApp> {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    ScoreCard(score: game.score),
+                    ScoreCard(score: game.score, highScore: game.highScore),
                     LivesCard(lives: game.lives),
                   ],
                 ),
