@@ -25,7 +25,7 @@ class _GameAppState extends State<GameApp> {
     super.initState();
     game = FallingDotGame();
   }
-  
+
   @override
   Widget build(BuildContext context) {
     return MaterialApp(

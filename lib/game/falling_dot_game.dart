@@ -4,6 +4,7 @@ import 'package:falling_dot/config.dart';
 import 'package:falling_dot/game/components/falling_dot.dart';
 import 'package:falling_dot/game/components/player.dart';
 import 'package:flame/components.dart';
+import 'package:flame/effects.dart';
 import 'package:flame/events.dart';
 import 'package:flame/game.dart';
 import 'package:flutter/material.dart';
@@ -48,14 +49,25 @@ class FallingDotGame extends FlameGame
   void loseLife() {
     if (playState != PlayState.playing) return;
     lives.value--;
+    _shakeCamera();
     if (lives.value <= 0) gameOver();
+  }
+
+  void _shakeCamera() {
+    camera.viewfinder.add(
+      MoveEffect.by(
+        Vector2(12, 0),
+        EffectController(duration: 0.05, reverseDuration: 0.05, repeatCount: 3),
+      ),
+    );
   }
 
   void _spawnDot() {
     if (playState != PlayState.playing) return;
 
     final x = dotRadius + _rand.nextDouble() * (gameWidth - dotRadius * 2);
-    world.add(FallingDot(startPosition: Vector2(x, -dotRadius)));
+    final color = dotColors[_rand.nextInt(dotColors.length)];
+    world.add(FallingDot(startPosition: Vector2(x, -dotRadius), color: color));
   }
 
   @override
